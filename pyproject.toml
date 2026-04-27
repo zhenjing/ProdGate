@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prodgate"
+version = "1.0.0"
+description = "Preflight guard for production database operations — detects prod credentials and blocks destructive SQL/migrations until human confirmation."
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "ProdGate"}]
+keywords = ["database", "safety", "production", "guard", "cli", "preflight"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Security",
+]
+
+[project.optional-dependencies]
+full = ["psutil>=5.9"]
+
+[project.scripts]
+prodgate = "prodgate.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["prodgate*"]
